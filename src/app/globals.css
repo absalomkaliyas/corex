@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+body {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  background: #020617;
+  color: #f1f5f9;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Core X executive UI — readable minimum sizes */
+.grid-bg,
+.executive-page {
+  font-size: 1rem;
+}
+
+.grid-bg .text-xs,
+.executive-page .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.grid-bg [class*="text-[9px]"],
+.grid-bg [class*="text-[10px]"],
+.executive-page [class*="text-[9px]"],
+.executive-page [class*="text-[10px]"] {
+  font-size: 0.8125rem !important;
+  line-height: 1.25rem !important;
+}
+
+.grid-bg [class*="text-[11px]"],
+.executive-page [class*="text-[11px]"] {
+  font-size: 0.875rem !important;
+  line-height: 1.375rem !important;
+}
+
+.grid-bg .executive-input,
+.executive-page .executive-input {
+  font-size: 0.9375rem;
+  padding: 0.625rem 0.875rem;
+}
+
+.mono {
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+}
+
+.grid-bg {
+  background-color: #020617;
+  background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glow-ceo {
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.15));
+}
+
+.glow-cmo {
+  filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.15));
+}
+
+.glow-cto {
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.15));
+}
+
+/* Layout shells (dark executive portal) */
+
+.executive-shell {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.executive-page {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.executive-header {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.executive-header h1,
+.executive-header h2 {
+  color: #f8fafc;
+}
+
+.executive-topbar {
+  background: rgba(2, 6, 23, 0.6);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+  color: #f1f5f9;
+}
+
+.executive-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  color: #f1f5f9;
+  backdrop-filter: blur(4px);
+}
+
+.executive-kpi-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  border-radius: 1rem;
+}
+
+.executive-panel-muted {
+  background: rgba(2, 6, 23, 0.5);
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+}
+
+.executive-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: #020617;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: #f8fafc;
+  outline: none;
+}
+
+.executive-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.executive-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: #1e293b;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  transition: background 0.2s ease;
+}
+
+.executive-btn-back:hover {
+  background: #334155;
+}
+
+.executive-btn-secondary {
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: #1e293b;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: background 0.2s ease;
+}
+
+.executive-btn-secondary:hover {
+  background: #334155;
+}
+
+.executive-btn-primary {
+  border-radius: 0.5rem;
+  background: #4f46e5;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.executive-btn-primary:hover {
+  background: #6366f1;
+}
+
+.executive-terminal {
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid #1e293b;
+  color: #cbd5e1;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.executive-role-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.executive-role-card:hover {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.text-executive-primary {
+  color: #f1f5f9;
+}
+
+.text-executive-muted {
+  color: #94a3b8;
+}
+
+.text-executive-royal {
+  color: #38bdf8;
+}
+
+.border-executive {
+  border-color: #334155;
+}
+
+.chart-bar {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chart-bar:hover {
+  filter: brightness(1.15);
+}

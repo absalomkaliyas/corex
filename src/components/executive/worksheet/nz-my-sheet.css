@@ -1,0 +1,293 @@
+.nz-sheet-root {
+  --navy: #0b1f3a;
+  --cyan: #1fc8d4;
+  --violet: #7b5cff;
+  --paper: #ffffff;
+  --ink: #1a1f2b;
+  --line: #dde3ec;
+  --bg: #eef1f6;
+  color: var(--ink);
+}
+
+.nz-sheet-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.nz-sheet-toolbar button,
+.nz-sheet-toolbar label {
+  background: #16294d;
+  color: #fff;
+  border: 1px solid #28406e;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nz-sheet-toolbar button:hover,
+.nz-sheet-toolbar label:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.nz-sheet-toolbar input[type="file"] {
+  display: none;
+}
+
+.nz-sheet-toolbar .sep {
+  width: 1px;
+  height: 24px;
+  background: #28406e;
+  margin: 0 4px;
+}
+
+.nz-sheet-toolbar select,
+.nz-sheet-toolbar input[type="color"] {
+  border-radius: 6px;
+  border: 1px solid #28406e;
+  padding: 5px;
+  background: #16294d;
+  color: #fff;
+}
+
+.nz-sheet-wrap {
+  max-width: 900px;
+  margin: 24px auto 80px;
+  padding: 0 14px;
+  position: relative;
+}
+
+.nz-sheet-page {
+  background: var(--paper);
+  min-height: 1100px;
+  padding: 60px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  outline: none;
+  line-height: 1.6;
+  font-size: 16px;
+  position: relative;
+}
+
+.nz-sheet-page:empty::before {
+  content: "Start typing here…";
+  color: #9aa3b2;
+}
+
+.nz-sheet-page table.grid {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+}
+
+.nz-sheet-page table.grid td,
+.nz-sheet-page table.grid th {
+  border: 1px solid var(--line);
+  padding: 8px;
+  min-width: 60px;
+}
+
+.nz-sheet-page table.grid th {
+  background: #f3f5f9;
+}
+
+.nz-sheet-page .sched-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.nz-sheet-page .sched-controls button {
+  background: #eef1f6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.nz-sheet-page .sched-controls button:hover {
+  background: var(--cyan);
+  color: #fff;
+}
+
+.nz-sheet-page .emblem-free {
+  position: absolute;
+  cursor: move;
+  max-width: 300px;
+  user-select: none;
+  touch-action: none;
+}
+
+.nz-sheet-page .emblem-free.locked {
+  cursor: default;
+}
+
+.nz-sheet-page .free-block {
+  position: absolute;
+}
+
+.nz-sheet-page .free-block.resizable {
+  resize: both;
+  overflow: auto;
+  border: 1px dashed var(--cyan);
+}
+
+.nz-sheet-page .nz-solve-block.resizable,
+.nz-sheet-page .sched-block.resizable {
+  outline: 2px dashed var(--cyan);
+  outline-offset: 4px;
+}
+
+.nz-sheet-block-handle {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: var(--violet);
+  color: #fff;
+  border-radius: 5px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  z-index: 25;
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.nz-sheet-block-handle.show {
+  display: flex;
+}
+
+.nz-sheet-calc-box {
+  --navy: #0b1f3a;
+  --cyan: #1fc8d4;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 280px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  display: none;
+  z-index: 9999;
+}
+
+.nz-sheet-calc-box.show {
+  display: block;
+}
+
+.nz-sheet-calc-box input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  margin-bottom: 8px;
+  font-size: 16px;
+  text-align: right;
+  color: #0b1f3a;
+}
+
+.nz-sheet-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.nz-sheet-calc-grid button {
+  padding: 10px 0;
+  border: none;
+  border-radius: 6px;
+  background: #16294d;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nz-sheet-calc-grid button:hover {
+  background: var(--cyan);
+  color: #0b1f3a;
+}
+
+.nz-sheet-sel-toolbar {
+  position: absolute;
+  display: none;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  gap: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  z-index: 30;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.nz-sheet-sel-toolbar.show {
+  display: flex;
+}
+
+.nz-sheet-sel-toolbar button {
+  background: #16294d;
+  color: #fff;
+  border: 1px solid #28406e;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nz-sheet-sel-toolbar button:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.nz-sheet-sel-toolbar button.delete-btn {
+  background: #7f1d1d;
+  border-color: #b91c1c;
+}
+
+.nz-sheet-sel-toolbar button.delete-btn:hover {
+  background: #dc2626;
+  border-color: #ef4444;
+}
+
+.nz-sheet-sel-toolbar input[type="color"] {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nz-sheet-sel-toolbar select.nz-sheet-sel-font {
+  font-size: 13px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #28406e;
+  background: #16294d;
+  color: #fff;
+}
+
+.nz-sheet-page .selected-img {
+  outline: 3px solid var(--cyan);
+}
