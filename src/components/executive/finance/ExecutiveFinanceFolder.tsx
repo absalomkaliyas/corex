@@ -258,25 +258,6 @@ function profitFormFieldsFromEntry(entry: ProfitEntry, currencyLock: ReturnType<
 }
 
 export function ExecutiveFinanceFolder({ currentRole, onBack }: ExecutiveFinanceFolderProps) {
-  if (!isFinanceFolderViewer(currentRole)) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0f172a] px-6 text-slate-50">
-        <Coins className="h-10 w-10 text-purple-400" />
-        <p className="mt-4 max-w-md text-center text-sm text-slate-400">
-          Finance & Profit records are available to CEO and CMO only. Your dashboard shows the finance chart summary.
-        </p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="executive-btn-secondary mt-6 flex items-center gap-2 px-4 py-2 text-sm font-medium"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to dashboard
-        </button>
-      </div>
-    );
-  }
-
   const isManager = isFinanceManager(currentRole);
   const { profiles } = useExecutiveProfiles();
   const isReportViewer = isFinanceReportViewer(currentRole);
@@ -430,6 +411,25 @@ export function ExecutiveFinanceFolder({ currentRole, onBack }: ExecutiveFinance
     if (!expenseForm) return 0;
     return expenseForm.expenseItems.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
   }, [expenseForm]);
+
+  if (!isFinanceFolderViewer(currentRole)) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0f172a] px-6 text-slate-50">
+        <Coins className="h-10 w-10 text-purple-400" />
+        <p className="mt-4 max-w-md text-center text-sm text-slate-400">
+          Finance & Profit records are available to CEO and CMO only. Your dashboard shows the finance chart summary.
+        </p>
+        <button
+          type="button"
+          onClick={onBack}
+          className="executive-btn-secondary mt-6 flex items-center gap-2 px-4 py-2 text-sm font-medium"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to dashboard
+        </button>
+      </div>
+    );
+  }
 
   const lockProfitFormToCurrency = (projectName = ""): ProfitFormState => {
     if (currencyLock) {
